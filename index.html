@@ -1,496 +1,408 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elige y Continúa 🇵🇪</title>
 
-    <title>Diego Paredes | Official Hub</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H2DNL0SX0P"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-H2DNL0SX0P');
+</script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZCNSEV7WSP"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-ZCNSEV7WSP');
-    </script>
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    -webkit-tap-highlight-color:transparent;
+}
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
+html, body{
+    width:100%;
+    min-height:100%;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:#07090e;
+    color:#ffffff;
+}
 
-        body {
-            background-color: #060709;
-            color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-            padding: 12px;
-        }
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+}
 
-        /* DYNAMIC GLOW BACKGROUND */
-        .bg-glow {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 100vw;
-            height: 100vh;
-            background: radial-gradient(circle, rgba(0, 255, 136, 0.15) 0%, rgba(255, 204, 0, 0.08) 50%, rgba(0,0,0,0) 70%);
-            filter: blur(60px);
-            z-index: 0;
-            pointer-events: none;
-        }
+/* BACKGROUND */
+.bg-layer{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+        radial-gradient(circle at 50% 18%, rgba(255,196,20,.22), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(217,16,35,.16), transparent 45%),
+        linear-gradient(180deg, #0b0e16 0%, #06080d 100%);
+}
 
-        .bg-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(ellipse at top, rgba(18, 24, 38, 0.8) 0%, rgba(6, 7, 9, 0.98) 100%),
-                url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop') 
-                center/cover no-repeat;
-            filter: blur(10px);
-            transform: scale(1.08);
-            z-index: 1;
-            opacity: 0.4;
-        }
+.bg-grid{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    opacity:.16;
+    background-image:
+        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+    background-size:36px 36px;
+    mask-image:radial-gradient(circle at 50% 45%, #000 35%, transparent 85%);
+}
 
-        /* MAIN CARD CONTAINER */
-        .card {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: 420px;
-            background: rgba(15, 18, 26, 0.95);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 24px;
-            padding: 24px 20px;
-            text-align: center;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-        }
+/* LAYOUT */
+.page{
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px 16px;
+}
 
-        /* HEADER & AUTHOR BOX */
-        .author-box {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 10px 14px;
-            border-radius: 40px;
-            margin-bottom: 20px;
-        }
+.card{
+    width:100%;
+    max-width:440px;
+    padding:24px 20px 22px;
+    border-radius:26px;
+    text-align:center;
+    background:linear-gradient(155deg, rgba(22,26,36,.94), rgba(8,10,15,.98));
+    border:1px solid rgba(255,200,40,.32);
+    box-shadow:0 24px 60px rgba(0,0,0,.78), inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+}
 
-        .author-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-align: left;
-        }
+/* TOP ROW */
+.top-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:20px;
+}
 
-        .author-avatar {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid #00ff88;
-            box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
-        }
+.flag-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 12px;
+    border-radius:999px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.12);
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:.3px;
+}
 
-        .author-info h2 {
-            font-size: 15px;
-            font-weight: 800;
-            color: #ffffff;
-            line-height: 1.1;
-        }
+.lang-switch{
+    display:inline-flex;
+    gap:6px;
+}
 
-        .author-info p {
-            font-size: 11px;
-            color: #00ff88;
-            font-weight: 600;
-            margin-top: 2px;
-        }
+.lang-btn{
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.05);
+    color:#9aa2b1;
+    padding:6px 10px;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.18s ease;
+}
 
-        /* LANG SWITCHER */
-        .lang-switch {
-            display: flex;
-            background: rgba(0, 0, 0, 0.7);
-            border-radius: 20px;
-            padding: 3px;
-            border: 1px solid rgba(255, 204, 0, 0.4);
-        }
+.lang-btn.active{
+    background:#ffc61a;
+    color:#08090c;
+    border-color:#ffc61a;
+}
 
-        .lang-btn {
-            background: transparent;
-            border: none;
-            color: #aaa;
-            padding: 5px 10px;
-            font-size: 11px;
-            font-weight: 900;
-            border-radius: 16px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
+/* HEADLINE */
+h1{
+    font-size:clamp(26px, 6vw, 32px);
+    line-height:1.15;
+    font-weight:950;
+    letter-spacing:-.5px;
+    margin-bottom:10px;
+}
 
-        .lang-btn.active {
-            background: linear-gradient(135deg, #ffcc00 0%, #ffa800 100%);
-            color: #000;
-        }
+.accent{
+    color:#ffc61a;
+}
 
-        h1 {
-            font-size: 24px;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 8px;
-            color: #ffffff;
-        }
+.lead{
+    font-size:15px;
+    line-height:1.45;
+    color:#c5ccd8;
+    margin-bottom:22px;
+}
 
-        .subtitle {
-            color: #9ca3af;
-            font-size: 13.5px;
-            line-height: 1.4;
-            margin-bottom: 16px;
-        }
+/* PROMO BLOCK */
+.promo-box{
+    margin-bottom:20px;
+    padding:14px 14px;
+    border-radius:16px;
+    background:rgba(255,198,26,.07);
+    border:1px dashed rgba(255,198,26,.48);
+    transition:.2s ease;
+}
 
-        .highlight-green {
-            color: #00ff88;
-            font-weight: 700;
-        }
+.promo-box.copied{
+    border-style:solid;
+    border-color:#2ecc71;
+    background:rgba(46,204,113,.14);
+}
 
-        /* ИДЕАЛЬНОЕ РАСПОЛОЖЕНИЕ: СЛОВО СЛЕВА, КНОПКА СПРАВА, КОД СТРОГО ПО ЦЕНТРУ */
-        .promo-box {
-            position: relative;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 12px 16px;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-        }
+.promo-label{
+    font-size:11px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.8px;
+    color:#b5bcc9;
+    margin-bottom:8px;
+}
 
-        .promo-title {
-            font-size: 11px;
-            color: #9ca3af;
-            text-transform: uppercase;
-            font-weight: 700;
-            z-index: 2;
-        }
+.promo-bar{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
 
-        .promo-code {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            color: #ffcc00;
-            font-size: 20px;
-            font-weight: 900;
-            letter-spacing: 1.5px;
-            z-index: 1;
-            text-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
-        }
+.promo-code{
+    font-size:22px;
+    font-weight:950;
+    letter-spacing:2px;
+    color:#ffd23f;
+}
 
-        .copy-btn {
-            background: rgba(255, 204, 0, 0.12);
-            border: 1px solid rgba(255, 204, 0, 0.4);
-            color: #ffcc00;
-            border-radius: 10px;
-            padding: 8px 14px;
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            z-index: 2;
-        }
+.copy-btn{
+    border:1px solid rgba(255,210,63,.55);
+    background:rgba(255,210,63,.16);
+    color:#ffd23f;
+    padding:8px 14px;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:900;
+    cursor:pointer;
+    transition:.15s ease;
+}
 
-        .copy-btn.copied {
-            color: #00ff88;
-            border-color: #00ff88;
-            background: rgba(0, 255, 136, 0.15);
-        }
+.copy-btn:hover{
+    background:rgba(255,210,63,.26);
+}
 
-        /* MAIN BUTTON WITH SHINE EFFECT */
-        .btn-main {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            width: 100%;
-            padding: 18px 12px;
-            background: linear-gradient(135deg, #00ff88 0%, #00b359 100%);
-            color: #04150c;
-            font-size: 18px;
-            font-weight: 900;
-            text-decoration: none;
-            border-radius: 16px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            box-shadow: 0 8px 24px rgba(0, 255, 136, 0.35);
-            animation: pulse 2.5s infinite;
-            border: none;
-            cursor: pointer;
-            overflow: hidden;
-        }
+.copy-btn:active{
+    transform:scale(.96);
+}
 
-        /* Световой блик по кнопке */
-        .btn-main::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -60%;
-            width: 40%;
-            height: 200%;
-            background: linear-gradient(
-                to right,
-                rgba(255, 255, 255, 0) 0%,
-                rgba(255, 255, 255, 0.6) 50%,
-                rgba(255, 255, 255, 0) 100%
-            );
-            transform: rotate(30deg);
-            animation: shine 3s infinite;
-        }
+/* BIG CTA BUTTON */
+.cta-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    min-height:64px;
+    padding:16px 20px;
+    border-radius:16px;
+    text-decoration:none;
+    font-size:clamp(16px, 4vw, 18px);
+    font-weight:950;
+    letter-spacing:.3px;
+    color:#07080b;
+    background:linear-gradient(180deg, #ffe055 0%, #f5ab00 100%);
+    box-shadow:0 14px 32px rgba(245,171,0,.35), inset 0 1px 0 rgba(255,255,255,.55);
+    transition:.18s ease;
+}
 
-        @keyframes shine {
-            0% { left: -60%; }
-            20% { left: 140%; }
-            100% { left: 140%; }
-        }
+.cta-btn:hover{
+    transform:translateY(-1px);
+    box-shadow:0 18px 36px rgba(245,171,0,.48), inset 0 1px 0 rgba(255,255,255,.65);
+}
 
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.5); }
-            70% { box-shadow: 0 0 0 12px rgba(0, 255, 136, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
-        }
+.cta-btn:active{
+    transform:scale(.98);
+}
 
-        /* FULL MOBILE ADAPTIVE */
-        @media (max-width: 600px) {
-            body {
-                padding: 0;
-            }
-            .card {
-                max-width: 100%;
-                min-height: 100vh;
-                border-radius: 0;
-                border: none;
-                padding: 32px 20px;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                box-shadow: none;
-            }
-            h1 {
-                font-size: 26px;
-            }
-            .btn-main {
-                padding: 20px 12px;
-                font-size: 19px;
-            }
-        }
+/* FOOTER */
+.footer{
+    margin-top:16px;
+    font-size:11px;
+    color:#6f7785;
+}
 
-        /* TOAST NOTIFICATION */
-        #toast-popup {
-            position: fixed !important;
-            bottom: 20px !important;
-            left: 50% !important;
-            transform: translateX(-50%) !important;
-            z-index: 99999999 !important;
-            background: rgba(18, 22, 31, 0.95) !important;
-            backdrop-filter: blur(10px) !important;
-            border: 1px solid rgba(0, 255, 136, 0.4) !important;
-            border-radius: 20px !important;
-            padding: 10px 18px !important;
-            display: none;
-            align-items: center !important;
-            justify-content: center !important;
-            gap: 8px !important;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8) !important;
-        }
-
-        .toast-text {
-            font-size: 12px;
-            font-weight: 600;
-            color: #ffffff;
-            white-space: nowrap;
-        }
-
-        .toast-text .highlight {
-            color: #00ff88;
-            font-weight: 800;
-        }
-    </style>
+@media (min-width:768px){
+    .card{
+        max-width:480px;
+        padding:30px 28px 26px;
+    }
+    .cta-btn{
+        min-height:70px;
+    }
+}
+</style>
 </head>
-
 <body>
 
-    <div class="bg-glow"></div>
-    <div class="bg-overlay"></div>
+<div class="bg-layer"></div>
+<div class="bg-grid"></div>
 
-    <div class="card">
-
-        <div>
-            <!-- AUTHOR HEADER & LANG SWITCHER -->
-            <div class="author-box">
-                <div class="author-left">
-                    <img src="paredez.png" alt="Diego Paredes" class="author-avatar">
-                    <div class="author-info">
-                        <h2>Diego Paredes <span id="geo-flag">🇵🇪</span></h2>
-                        <p id="verified-text">✓ Canal Oficial Perú</p>
-                    </div>
-                </div>
-                <div class="lang-switch">
-                    <button type="button" class="lang-btn active" id="btn-es" onclick="switchLang('es')">ES</button>
-                    <button type="button" class="lang-btn" id="btn-en" onclick="switchLang('en')">EN</button>
-                </div>
+<main class="page">
+    <section class="card">
+        <div class="top-row">
+            <div class="flag-pill">
+                <span>🇵🇪</span>
+                <span id="regionLabel">PERÚ</span>
             </div>
 
-            <h1 id="main-title">Acceso Oficial</h1>
-
-            <p class="subtitle" id="main-subtitle">
-                Haz clic en continuar para acceder a la plataforma y activar tu bono con el código <span class="highlight-green">GS2026</span>.
-            </p>
-
-            <!-- ПРОМОКОД СТРОГО ПО ЦЕНТРУ СЛОВО СЛЕВА КНОПКА СПРАВА -->
-            <div class="promo-box">
-                <span class="promo-title" id="promo-title">CÓDIGO:</span>
-                <span class="promo-code" id="promo-code-text">GS2026</span>
-                <button type="button" class="copy-btn" id="copy-btn">
-                    📋 <span id="copy-text">Copiar</span>
-                </button>
+            <div class="lang-switch">
+                <button class="lang-btn" id="btnES" type="button">ES</button>
+                <button class="lang-btn" id="btnEN" type="button">EN</button>
             </div>
-
-            <!-- MAIN BUTTON WITH BLINK/SHINE -->
-            <a href="#" id="offer-link" class="btn-main">
-                <span id="btn-text">CONTINUAR ➔</span>
-            </a>
         </div>
 
-    </div>
+        <h1 id="headline">¿Quién gana? <span class="accent">Elige tu jugada</span></h1>
+        <p class="lead" id="leadText">Toma tu elección y continúa ahora.</p>
 
-    <!-- TOAST POPUP -->
-    <div id="toast-popup">
-        <div class="toast-text" id="toast-message"></div>
-    </div>
+        <div class="promo-box" id="promoBox">
+            <div class="promo-label" id="promoLabel">Código promocional</div>
+            <div class="promo-bar">
+                <span class="promo-code" id="promoCodeText">GS2026</span>
+                <button class="copy-btn" id="copyBtn" type="button">Copiar</button>
+            </div>
+        </div>
 
-    <script>
-        const BASE_OFFER_URL = "https://r1wovcg.com/?p=tb2e";
-        const promoCode = "GS2026";
-        
-        let currentLang = "es";
+        <a class="cta-btn" id="ctaBtn" href="https://r1wmlge.com/?p=tb2e">
+            <span id="ctaText">ELIGE QUIÉN GANA Y CONTINÚA ➔</span>
+        </a>
 
-        const i18n = {
-            es: {
-                flag: "🇵🇪",
-                verified: "✓ Canal Oficial Perú",
-                title: "Acceso Oficial",
-                subtitle: "Haz clic en continuar para acceder a la plataforma y activar tu bono con el código <span class='highlight-green'>GS2026</span>.",
-                promoTitle: "CÓDIGO:",
-                copy: "Copiar",
-                copied: "Copiado",
-                toastCopied: "¡Código <span class='highlight'>GS2026</span> copiado!",
-                btn: "CONTINUAR ➔"
-            },
-            en: {
-                flag: "🌐",
-                verified: "✓ Official Hub",
-                title: "Official Access",
-                subtitle: "Click continue to access the platform and activate your bonus using code <span class='highlight-green'>GS2026</span>.",
-                promoTitle: "CODE:",
-                copy: "Copy",
-                copied: "Copied",
-                toastCopied: "Code <span class='highlight'>GS2026</span> copied!",
-                btn: "CONTINUE ➔"
-            }
-        };
+        <div class="footer" id="footerText">+18 • Juega con responsabilidad</div>
+    </section>
+</main>
 
-        function setupRefLinkWithUTM() {
-            const currentParams = new URLSearchParams(window.location.search);
-            const targetUrl = new URL(BASE_OFFER_URL);
-            currentParams.forEach((value, key) => {
-                targetUrl.searchParams.set(key, value);
-            });
-            document.getElementById("offer-link").href = targetUrl.toString();
+<script>
+const OFFER_URL = "https://r1wmlge.com/?p=tb2e";
+const PROMO_CODE = "GS2026";
+
+const I18N = {
+    es: {
+        region: "PERÚ",
+        headline: '¿Quién gana? <span class="accent">Elige tu jugada</span>',
+        lead: "Toma tu elección y continúa ahora.",
+        promoLabel: "Código promocional",
+        copy: "Copiar",
+        copied: "¡Copiado!",
+        cta: "ELIGE QUIÉN GANA Y CONTINÚA ➔",
+        footer: "+18 • Juega con responsabilidad"
+    },
+    en: {
+        region: "PERÚ • GLOBAL",
+        headline: 'Who wins? <span class="accent">Pick your move</span>',
+        lead: "Make your pick and continue now.",
+        promoLabel: "Promo code",
+        copy: "Copy",
+        copied: "Copied!",
+        cta: "PICK THE WINNER & CONTINUE ➔",
+        footer: "18+ • Play responsibly"
+    }
+};
+
+let lang = "es";
+
+const btnES = document.getElementById("btnES");
+const btnEN = document.getElementById("btnEN");
+const regionLabel = document.getElementById("regionLabel");
+const headline = document.getElementById("headline");
+const leadText = document.getElementById("leadText");
+const promoLabel = document.getElementById("promoLabel");
+const promoCodeText = document.getElementById("promoCodeText");
+const promoBox = document.getElementById("promoBox");
+const copyBtn = document.getElementById("copyBtn");
+const ctaBtn = document.getElementById("ctaBtn");
+const ctaText = document.getElementById("ctaText");
+const footerText = document.getElementById("footerText");
+
+promoCodeText.textContent = PROMO_CODE;
+ctaBtn.href = OFFER_URL;
+
+function applyLang(nextLang){
+    lang = nextLang;
+    const t = I18N[nextLang];
+    document.documentElement.lang = nextLang;
+
+    regionLabel.textContent = t.region;
+    headline.innerHTML = t.headline;
+    leadText.textContent = t.lead;
+    promoLabel.textContent = t.promoLabel;
+    copyBtn.textContent = t.copy;
+    ctaText.textContent = t.cta;
+    footerText.textContent = t.footer;
+
+    btnES.classList.toggle("active", nextLang === "es");
+    btnEN.classList.toggle("active", nextLang === "en");
+}
+
+const browserLang = (navigator.language || "es").toLowerCase();
+applyLang(browserLang.startsWith("es") ? "es" : "en");
+
+btnES.addEventListener("click", () => applyLang("es"));
+btnEN.addEventListener("click", () => applyLang("en"));
+
+copyBtn.addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText(PROMO_CODE);
+    } catch (_) {
+        const area = document.createElement("textarea");
+        area.value = PROMO_CODE;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+    }
+
+    promoBox.classList.add("copied");
+    copyBtn.textContent = I18N[lang].copied;
+
+    setTimeout(() => {
+        promoBox.classList.remove("copied");
+        copyBtn.textContent = I18N[lang].copy;
+    }, 1500);
+});
+
+ctaBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    let redirected = false;
+    const go = () => {
+        if (!redirected) {
+            redirected = true;
+            window.location.href = OFFER_URL;
         }
+    };
 
-        function switchLang(lang) {
-            currentLang = lang;
-            document.getElementById("btn-es").classList.toggle("active", lang === 'es');
-            document.getElementById("btn-en").classList.toggle("active", lang === 'en');
-
-            const t = i18n[lang];
-            document.getElementById("geo-flag").textContent = t.flag;
-            document.getElementById("verified-text").textContent = t.verified;
-            document.getElementById("main-title").textContent = t.title;
-            document.getElementById("main-subtitle").innerHTML = t.subtitle;
-            document.getElementById("promo-title").textContent = t.promoTitle;
-            document.getElementById("copy-text").textContent = t.copy;
-            document.getElementById("btn-text").textContent = t.btn;
-        }
-
-        function showToast(messageHtml) {
-            const toast = document.getElementById("toast-popup");
-            const toastMsg = document.getElementById("toast-message");
-            if (!toast || !toastMsg) return;
-
-            toastMsg.innerHTML = messageHtml;
-            toast.style.display = "flex";
-
-            setTimeout(() => {
-                toast.style.display = "none";
-            }, 2000);
-        }
-
-        const copyButton = document.getElementById("copy-btn");
-        async function copyPromoCode() {
-            try {
-                await navigator.clipboard.writeText(promoCode);
-            } catch (error) {
-                const textArea = document.createElement("textarea");
-                textArea.value = promoCode;
-                textArea.style.position = "fixed";
-                textArea.style.left = "-9999px";
-                document.body.appendChild(textArea);
-                textArea.focus();
-                textArea.select();
-                document.execCommand("copy");
-                document.body.removeChild(textArea);
-            }
-            const t = i18n[currentLang];
-            document.getElementById("copy-text").textContent = t.copied;
-            copyButton.classList.add("copied");
-
-            showToast(t.toastCopied);
-
-            setTimeout(() => {
-                document.getElementById("copy-text").textContent = t.copy;
-                copyButton.classList.remove("copied");
-            }, 2000);
-        }
-
-        copyButton.addEventListener("click", copyPromoCode);
-
-        document.addEventListener("DOMContentLoaded", function () {
-            setupRefLinkWithUTM();
-            switchLang("es");
+    if (typeof gtag === "function") {
+        gtag("event", "continue_click", {
+            event_category: "CTA",
+            event_label: "socialsphereonline_landing",
+            language: lang,
+            event_callback: go
         });
-    </script>
-
+        setTimeout(go, 400);
+    } else {
+        go();
+    }
+});
+</script>
 </body>
 </html>
