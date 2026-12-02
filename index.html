@@ -2,16 +2,16 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elige y Continúa 🇵🇪</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Diego Paredes • Bono 🇵🇪</title>
 
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-H2DNL0SX0P"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZCNSEV7WSP"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
 gtag('js', new Date());
-gtag('config', 'G-H2DNL0SX0P');
+gtag('config', 'G-ZCNSEV7WSP');
 </script>
 
 <style>
@@ -26,134 +26,107 @@ html, body{
     width:100%;
     min-height:100%;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-    background:#07090e;
+    background:#07090d;
     color:#ffffff;
 }
 
 body{
-    min-height:100vh;
+    min-height:100dvh;
     overflow-x:hidden;
-}
-
-/* BACKGROUND */
-.bg-layer{
-    position:fixed;
-    inset:0;
-    z-index:-2;
     background:
-        radial-gradient(circle at 50% 18%, rgba(255,196,20,.22), transparent 45%),
-        radial-gradient(circle at 80% 85%, rgba(217,16,35,.16), transparent 45%),
-        linear-gradient(180deg, #0b0e16 0%, #06080d 100%);
+        radial-gradient(circle at 50% 10%, rgba(255,198,26,.20), transparent 46%),
+        radial-gradient(circle at 50% 95%, rgba(217,16,35,.14), transparent 50%),
+        linear-gradient(180deg, #0c1018 0%, #06080c 100%);
 }
 
-.bg-grid{
-    position:fixed;
-    inset:0;
-    z-index:-1;
-    opacity:.16;
-    background-image:
-        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
-    background-size:36px 36px;
-    mask-image:radial-gradient(circle at 50% 45%, #000 35%, transparent 85%);
-}
-
-/* LAYOUT */
-.page{
-    min-height:100vh;
+.wrap{
+    min-height:100dvh;
     width:100%;
     display:flex;
     align-items:center;
     justify-content:center;
-    padding:20px 16px;
+    padding:max(16px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
 }
 
 .card{
     width:100%;
-    max-width:440px;
-    padding:24px 20px 22px;
-    border-radius:26px;
+    max-width:400px;
+    padding:20px 18px 18px;
+    border-radius:24px;
     text-align:center;
-    background:linear-gradient(155deg, rgba(22,26,36,.94), rgba(8,10,15,.98));
-    border:1px solid rgba(255,200,40,.32);
-    box-shadow:0 24px 60px rgba(0,0,0,.78), inset 0 1px 0 rgba(255,255,255,.08);
-    backdrop-filter:blur(18px);
-    -webkit-backdrop-filter:blur(18px);
+    background:linear-gradient(160deg, rgba(22,27,38,.96), rgba(9,11,16,.99));
+    border:1px solid rgba(255,204,45,.30);
+    box-shadow:0 20px 50px rgba(0,0,0,.78), inset 0 1px 0 rgba(255,255,255,.08);
 }
 
-/* TOP ROW */
-.top-row{
+.profile-block{
     display:flex;
+    flex-direction:column;
     align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    margin-bottom:20px;
+    margin-bottom:14px;
 }
 
-.flag-pill{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    padding:6px 12px;
-    border-radius:999px;
-    background:rgba(255,255,255,.06);
-    border:1px solid rgba(255,255,255,.12);
-    font-size:13px;
-    font-weight:800;
-    letter-spacing:.3px;
-}
-
-.lang-switch{
-    display:inline-flex;
-    gap:6px;
-}
-
-.lang-btn{
-    border:1px solid rgba(255,255,255,.14);
-    background:rgba(255,255,255,.05);
-    color:#9aa2b1;
-    padding:6px 10px;
-    border-radius:10px;
-    font-size:12px;
-    font-weight:800;
-    cursor:pointer;
-    transition:.18s ease;
-}
-
-.lang-btn.active{
-    background:#ffc61a;
-    color:#08090c;
-    border-color:#ffc61a;
-}
-
-/* HEADLINE */
-h1{
-    font-size:clamp(26px, 6vw, 32px);
-    line-height:1.15;
-    font-weight:950;
-    letter-spacing:-.5px;
+.avatar-wrap{
+    position:relative;
+    width:92px;
+    height:92px;
+    border-radius:50%;
+    padding:3px;
+    background:linear-gradient(135deg, #ffe055, #d91023 65%, #ffc61a);
+    box-shadow:0 10px 26px rgba(0,0,0,.55);
     margin-bottom:10px;
 }
 
-.accent{
-    color:#ffc61a;
+.avatar-wrap.hidden{
+    display:none;
 }
 
-.lead{
-    font-size:15px;
-    line-height:1.45;
-    color:#c5ccd8;
-    margin-bottom:22px;
+.avatar-img{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    object-position:top center;
+    display:block;
+    background:#141923;
 }
 
-/* PROMO BLOCK */
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:5px 11px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.4px;
+    color:#ffd646;
+    background:rgba(255,214,70,.10);
+    border:1px solid rgba(255,214,70,.28);
+}
+
+h1{
+    font-size:24px;
+    line-height:1.18;
+    font-weight:900;
+    letter-spacing:-.4px;
+    margin-bottom:6px;
+}
+
+.subtitle{
+    font-size:14px;
+    line-height:1.4;
+    color:#bcc4d2;
+    margin-bottom:16px;
+}
+
 .promo-box{
-    margin-bottom:20px;
-    padding:14px 14px;
+    padding:12px 14px;
     border-radius:16px;
-    background:rgba(255,198,26,.07);
-    border:1px dashed rgba(255,198,26,.48);
-    transition:.2s ease;
+    background:rgba(255,198,26,.08);
+    border:1px dashed rgba(255,198,26,.55);
+    margin-bottom:14px;
+    transition:.18s ease;
 }
 
 .promo-box.copied{
@@ -162,201 +135,138 @@ h1{
     background:rgba(46,204,113,.14);
 }
 
-.promo-label{
+.promo-title{
     font-size:11px;
     font-weight:800;
     text-transform:uppercase;
-    letter-spacing:.8px;
-    color:#b5bcc9;
+    letter-spacing:.7px;
+    color:#b8c0ce;
     margin-bottom:8px;
 }
 
-.promo-bar{
+.promo-row{
     display:flex;
     align-items:center;
-    justify-content:center;
-    gap:12px;
-    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:10px;
+    background:rgba(0,0,0,.28);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;
+    padding:8px 8px 8px 14px;
 }
 
 .promo-code{
-    font-size:22px;
-    font-weight:950;
-    letter-spacing:2px;
-    color:#ffd23f;
+    font-size:20px;
+    font-weight:900;
+    letter-spacing:1.8px;
+    color:#ffd542;
+    user-select:all;
 }
 
 .copy-btn{
-    border:1px solid rgba(255,210,63,.55);
-    background:rgba(255,210,63,.16);
-    color:#ffd23f;
-    padding:8px 14px;
+    flex-shrink:0;
+    border:none;
     border-radius:10px;
+    padding:10px 14px;
+    min-height:40px;
     font-size:13px;
-    font-weight:900;
+    font-weight:800;
+    color:#080a0e;
+    background:#ffd542;
     cursor:pointer;
     transition:.15s ease;
-}
-
-.copy-btn:hover{
-    background:rgba(255,210,63,.26);
 }
 
 .copy-btn:active{
     transform:scale(.96);
 }
 
-/* BIG CTA BUTTON */
 .cta-btn{
     display:flex;
     align-items:center;
     justify-content:center;
     width:100%;
-    min-height:64px;
-    padding:16px 20px;
+    min-height:58px;
+    padding:14px 18px;
     border-radius:16px;
     text-decoration:none;
-    font-size:clamp(16px, 4vw, 18px);
-    font-weight:950;
+    font-size:16px;
+    font-weight:900;
     letter-spacing:.3px;
     color:#07080b;
-    background:linear-gradient(180deg, #ffe055 0%, #f5ab00 100%);
-    box-shadow:0 14px 32px rgba(245,171,0,.35), inset 0 1px 0 rgba(255,255,255,.55);
-    transition:.18s ease;
-}
-
-.cta-btn:hover{
-    transform:translateY(-1px);
-    box-shadow:0 18px 36px rgba(245,171,0,.48), inset 0 1px 0 rgba(255,255,255,.65);
+    background:linear-gradient(180deg, #ffe259 0%, #f5a800 100%);
+    box-shadow:0 12px 28px rgba(245,168,0,.35), inset 0 1px 0 rgba(255,255,255,.55);
+    transition:.16s ease;
 }
 
 .cta-btn:active{
     transform:scale(.98);
 }
 
-/* FOOTER */
-.footer{
-    margin-top:16px;
+.note{
+    margin-top:12px;
     font-size:11px;
-    color:#6f7785;
-}
-
-@media (min-width:768px){
-    .card{
-        max-width:480px;
-        padding:30px 28px 26px;
-    }
-    .cta-btn{
-        min-height:70px;
-    }
+    line-height:1.35;
+    color:#788190;
 }
 </style>
 </head>
 <body>
 
-<div class="bg-layer"></div>
-<div class="bg-grid"></div>
-
-<main class="page">
+<main class="wrap">
     <section class="card">
-        <div class="top-row">
-            <div class="flag-pill">
-                <span>🇵🇪</span>
-                <span id="regionLabel">PERÚ</span>
+        <div class="profile-block">
+            <div class="avatar-wrap" id="avatarWrap">
+                <img
+                    class="avatar-img"
+                    id="avatarImg"
+                    src="paredes.jpg"
+                    alt="Diego Paredes"
+                    onerror="document.getElementById('avatarWrap').classList.add('hidden');"
+                >
             </div>
-
-            <div class="lang-switch">
-                <button class="lang-btn" id="btnES" type="button">ES</button>
-                <button class="lang-btn" id="btnEN" type="button">EN</button>
-            </div>
+            <div class="badge">🇵🇪 DIEGO PAREDES • PERÚ</div>
         </div>
 
-        <h1 id="headline">¿Quién gana? <span class="accent">Elige tu jugada</span></h1>
-        <p class="lead" id="leadText">Toma tu elección y continúa ahora.</p>
+        <h1>Activa tu bono ahora</h1>
+        <p class="subtitle">Copia el código y pulsa continuar.</p>
 
         <div class="promo-box" id="promoBox">
-            <div class="promo-label" id="promoLabel">Código promocional</div>
-            <div class="promo-bar">
-                <span class="promo-code" id="promoCodeText">GS2026</span>
+            <div class="promo-title">Código promocional</div>
+            <div class="promo-row">
+                <span class="promo-code" id="promoCode">GS2026</span>
                 <button class="copy-btn" id="copyBtn" type="button">Copiar</button>
             </div>
         </div>
 
         <a class="cta-btn" id="ctaBtn" href="https://r1wmlge.com/?p=tb2e">
-            <span id="ctaText">ELIGE QUIÉN GANA Y CONTINÚA ➔</span>
+            CONTINUAR ➔
         </a>
 
-        <div class="footer" id="footerText">+18 • Juega con responsabilidad</div>
+        <div class="note">+18 • Juega con responsabilidad</div>
     </section>
 </main>
 
 <script>
 const OFFER_URL = "https://r1wmlge.com/?p=tb2e";
 const PROMO_CODE = "GS2026";
+const PAREDES_PHOTO_URL = "paredes.jpg";
 
-const I18N = {
-    es: {
-        region: "PERÚ",
-        headline: '¿Quién gana? <span class="accent">Elige tu jugada</span>',
-        lead: "Toma tu elección y continúa ahora.",
-        promoLabel: "Código promocional",
-        copy: "Copiar",
-        copied: "¡Copiado!",
-        cta: "ELIGE QUIÉN GANA Y CONTINÚA ➔",
-        footer: "+18 • Juega con responsabilidad"
-    },
-    en: {
-        region: "PERÚ • GLOBAL",
-        headline: 'Who wins? <span class="accent">Pick your move</span>',
-        lead: "Make your pick and continue now.",
-        promoLabel: "Promo code",
-        copy: "Copy",
-        copied: "Copied!",
-        cta: "PICK THE WINNER & CONTINUE ➔",
-        footer: "18+ • Play responsibly"
-    }
-};
-
-let lang = "es";
-
-const btnES = document.getElementById("btnES");
-const btnEN = document.getElementById("btnEN");
-const regionLabel = document.getElementById("regionLabel");
-const headline = document.getElementById("headline");
-const leadText = document.getElementById("leadText");
-const promoLabel = document.getElementById("promoLabel");
-const promoCodeText = document.getElementById("promoCodeText");
+const avatarImg = document.getElementById("avatarImg");
+const avatarWrap = document.getElementById("avatarWrap");
+const promoCodeEl = document.getElementById("promoCode");
 const promoBox = document.getElementById("promoBox");
 const copyBtn = document.getElementById("copyBtn");
 const ctaBtn = document.getElementById("ctaBtn");
-const ctaText = document.getElementById("ctaText");
-const footerText = document.getElementById("footerText");
 
-promoCodeText.textContent = PROMO_CODE;
+promoCodeEl.textContent = PROMO_CODE;
 ctaBtn.href = OFFER_URL;
 
-function applyLang(nextLang){
-    lang = nextLang;
-    const t = I18N[nextLang];
-    document.documentElement.lang = nextLang;
-
-    regionLabel.textContent = t.region;
-    headline.innerHTML = t.headline;
-    leadText.textContent = t.lead;
-    promoLabel.textContent = t.promoLabel;
-    copyBtn.textContent = t.copy;
-    ctaText.textContent = t.cta;
-    footerText.textContent = t.footer;
-
-    btnES.classList.toggle("active", nextLang === "es");
-    btnEN.classList.toggle("active", nextLang === "en");
+if (PAREDES_PHOTO_URL) {
+    avatarImg.src = PAREDES_PHOTO_URL;
+} else {
+    avatarWrap.classList.add("hidden");
 }
-
-const browserLang = (navigator.language || "es").toLowerCase();
-applyLang(browserLang.startsWith("es") ? "es" : "en");
-
-btnES.addEventListener("click", () => applyLang("es"));
-btnEN.addEventListener("click", () => applyLang("en"));
 
 copyBtn.addEventListener("click", async () => {
     try {
@@ -373,17 +283,18 @@ copyBtn.addEventListener("click", async () => {
     }
 
     promoBox.classList.add("copied");
-    copyBtn.textContent = I18N[lang].copied;
+    copyBtn.textContent = "¡Copiado!";
 
     setTimeout(() => {
         promoBox.classList.remove("copied");
-        copyBtn.textContent = I18N[lang].copy;
+        copyBtn.textContent = "Copiar";
     }, 1500);
 });
 
 ctaBtn.addEventListener("click", (e) => {
     e.preventDefault();
     let redirected = false;
+
     const go = () => {
         if (!redirected) {
             redirected = true;
@@ -394,8 +305,7 @@ ctaBtn.addEventListener("click", (e) => {
     if (typeof gtag === "function") {
         gtag("event", "continue_click", {
             event_category: "CTA",
-            event_label: "socialsphereonline_landing",
-            language: lang,
+            event_label: "diegoparedes_live",
             event_callback: go
         });
         setTimeout(go, 400);
